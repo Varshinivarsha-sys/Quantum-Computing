@@ -1,0 +1,428 @@
+QUANTUM COMPUTING – MCQs (Q1–Q50)
+Quantum Gates MCQ Pool (OpenQASM 3.0)
+Questions, Options, Correct Answers and Simple Explanations
+
+PART 1: QUANTUM GATES FUNDAMENTALS (Q1–Q10)
+
+Q1. Which gate is the quantum NOT gate?
+A. Z
+B. H
+C. S
+D. X
+Correct Answer: D. X
+Explanation: The X gate is also called the Pauli-X gate or quantum NOT gate. It changes |0> to |1> and |1> to |0>, just like a classical NOT operation.
+
+Q2. What does H do to |0>?
+A. (|0> - |1>)/sqrt(2)
+B. |1>
+C. (|0> + |1>)/sqrt(2)
+D. |0>
+Correct Answer: C. (|0> + |1>)/sqrt(2)
+Explanation: The Hadamard gate creates an equal superposition. H|0> = (|0> + |1>)/sqrt(2), giving 50% probability of measuring 0 and 50% probability of measuring 1.
+
+Q3. Which matrix is the Pauli-Z gate?
+A. [[1, 0], [0, -1]]
+B. [[0, 1], [1, 0]]
+C. [[0, -i], [i, 0]]
+D. [[1, 0], [0, i]]
+Correct Answer: A.
+Explanation: The Pauli-Z matrix is [[1, 0], [0, -1]]. It leaves |0> unchanged and multiplies |1> by -1, changing its phase.
+
+Q4. Which of these gates is its own inverse?
+A. S
+B. T
+C. H
+D. Rx(pi/2)
+Correct Answer: C. H
+Explanation: Applying H twice returns the original state: H x H = I. Therefore, H is its own inverse.
+
+Q5. S·S equals which gate?
+A. Z
+B. X
+C. T
+D. I
+Correct Answer: A. Z
+Explanation: The S gate adds a phase of pi/2. Applying it twice adds pi, which is equivalent to the Z gate: S² = Z.
+
+Q6. T·T equals which gate?
+A. Z
+B. X
+C. S
+D. H
+Correct Answer: C. S
+Explanation: The T gate adds a phase of pi/4. Applying it twice adds pi/2, which is the phase introduced by the S gate: T² = S.
+
+Q7. H·Z·H equals which gate?
+A. Z
+B. I
+C. Y
+D. X
+Correct Answer: D. X
+Explanation: The identity HZH = X means that applying H, then Z, then H has the same overall effect as applying X.
+
+Q8. H·X·H equals which gate?
+A. Y
+B. Z
+C. X
+D. S
+Correct Answer: B. Z
+Explanation: The identity HXH = Z. Hadamard gates on both sides of X transform it into Z.
+
+Q9. How many qubits does a CNOT (cx) gate act on?
+A. 3
+B. 4
+C. 2
+D. 1
+Correct Answer: C. 2
+Explanation: CNOT acts on two qubits: one control and one target. When the control is 1, the target flips.
+
+Q10. When does a Toffoli (ccx) gate flip its target?
+A. Always
+B. Only when both controls are 1
+C. When both controls are 0
+D. When either control is 1
+Correct Answer: B.
+Explanation: Toffoli is a controlled-controlled-NOT gate. It flips the target only when both control qubits are 1.
+
+PART 2: QUANTUM MATHEMATICS AND PHASE GATES (Q11–Q20)
+
+Q11. Every quantum gate must be represented by which kind of matrix?
+A. Singular
+B. Unitary
+C. Symmetric
+D. Diagonal
+Correct Answer: B. Unitary
+Explanation: Quantum gates are represented by unitary matrices satisfying U†U = I. This preserves total probability and makes gate operations reversible.
+
+Q12. Which gate adds a phase of pi/4 to |1> and leaves |0> alone?
+A. S
+B. Sdg
+C. T
+D. Z
+Correct Answer: C. T
+Explanation: T = diag(1, e^(i*pi/4)). It leaves |0> unchanged and multiplies the |1> component by e^(i*pi/4).
+
+Q13. Which product equals the Pauli-Y gate?
+A. Z·X·Z
+B. i·X·Z
+C. X·Z
+D. H·X
+Correct Answer: B. i·X·Z
+Explanation: The Pauli-Y gate can be written as Y = iXZ. Its matrix is [[0, -i], [i, 0]].
+
+Q14. On the Bloch sphere, the X gate is a rotation of pi about which axis?
+A. z-axis
+B. y-axis
+C. No rotation
+D. x-axis
+Correct Answer: D. x-axis
+Explanation: The Pauli-X gate represents a 180-degree (pi-radian) rotation around the Bloch sphere's X-axis.
+
+Q15. What does Z do to |+>?
+A. Turns it into |1>
+B. Turns it into |0>
+C. Leaves it as |+>
+D. Turns it into |->
+Correct Answer: D. |->
+Explanation: |+> = (|0> + |1>)/sqrt(2). Z changes the sign of the |1> component, producing (|0> - |1>)/sqrt(2), which is |->.
+
+Q16. Which state sits at the south pole of the Bloch sphere?
+A. |1>
+B. |0>
+C. |->
+D. |+>
+Correct Answer: A. |1>
+Explanation: On the Bloch sphere, |0> is at the north pole and |1> is at the south pole.
+
+Q17. A state is multiplied by a global phase e^(i*theta). What happens to its measurement probabilities?
+A. They stay the same
+B. They are multiplied by theta
+C. They are swapped
+D. They all become 50%
+Correct Answer: A. They stay the same
+Explanation: A global phase does not affect measurement probabilities because |e^(i*theta)*a|² = |a|².
+
+Q18. Starting from |0>, which single gate creates an equal superposition?
+A. H
+B. X
+C. Z
+D. S
+Correct Answer: A. H
+Explanation: H|0> = (|0> + |1>)/sqrt(2), creating equal amplitudes for |0> and |1>.
+
+Q19. You measure (|0> + |1>)/sqrt(2). What are the chances of each result?
+A. 100% 1
+B. 25% 0 and 75% 1
+C. 100% 0
+D. 50% 0 and 50% 1
+Correct Answer: D. 50% 0 and 50% 1
+Explanation: Each amplitude is 1/sqrt(2). Squaring its magnitude gives 1/2 = 50% for each outcome.
+
+Q20. Which operation is NOT reversible?
+A. CNOT
+B. X
+C. H
+D. Measurement
+Correct Answer: D. Measurement
+Explanation: Measurement collapses a quantum state to an outcome and is not generally reversible. X, H and CNOT are unitary reversible gates.
+
+PART 3: MULTI-QUBIT GATES AND QUANTUM CIRCUITS (Q21–Q30)
+
+Q21. A SWAP gate can be built from how many CNOT gates?
+A. 4
+B. 3
+C. 2
+D. 1
+Correct Answer: B. 3
+Explanation: A SWAP can be implemented using three CNOT gates: cx a,b; cx b,a; cx a,b. This exchanges the two qubits.
+
+Q22. Which two-qubit gate works the same if you exchange its control and target?
+A. CZ
+B. CY
+C. CH
+D. CNOT
+Correct Answer: A. CZ
+Explanation: CZ applies a phase of -1 only to |11>. It treats both qubits symmetrically, so exchanging their order does not change the operation.
+
+Q23. Which gate set is universal for quantum computing?
+A. {H, T, CNOT}
+B. {X, Z}
+C. {H, S}
+D. {CNOT, SWAP}
+Correct Answer: A. {H, T, CNOT}
+Explanation: H and T provide universal single-qubit operations to arbitrary accuracy, while CNOT enables entanglement. Together they form a universal gate set.
+
+Q24. Which of these is NOT a Clifford gate?
+A. CNOT
+B. S
+C. H
+D. T
+Correct Answer: D. T
+Explanation: H, S and CNOT are Clifford gates. T is a non-Clifford gate; combining Clifford gates with T enables universal quantum computation.
+
+Q25. Up to a global phase, what does Rx(pi) do to |0>?
+A. Turns it into |->
+B. Turns it into |+>
+C. Turns it into |1>
+D. Leaves it as |0>
+Correct Answer: C. |1>
+Explanation: Rx(pi)|0> = -i|1>. The factor -i is a global phase, so the state is equivalent to |1> for measurement purposes.
+
+Q26. What does Rz(theta) change when it acts on a state written in the 0/1 basis?
+A. Nothing at all
+B. Both probabilities and phase
+C. Only the probabilities
+D. Only the relative phase
+Correct Answer: D. Only the relative phase
+Explanation: Rz is diagonal in the computational basis. It changes the relative phase between |0> and |1> without changing their individual measurement probabilities.
+
+Q27. Which sequence makes the Bell state (|00> + |11>)/sqrt(2) from |00>?
+A. CNOT, then H on q[0]
+B. X on both qubits
+C. H on both qubits
+D. H on q[0], then CNOT from q[0] to q[1]
+Correct Answer: D.
+Explanation: H on q[0] creates a superposition. CNOT with q[0] as control and q[1] as target correlates the qubits, producing (|00> + |11>)/sqrt(2).
+
+Q28. How many complex amplitudes are in the state vector of 3 qubits?
+A. 8
+B. 3
+C. 6
+D. 9
+Correct Answer: A. 8
+Explanation: An n-qubit state vector has 2^n complex amplitudes. For three qubits, 2^3 = 8.
+
+Q29. What does the no-cloning theorem say?
+A. Qubits cannot be entangled
+B. An unknown quantum state cannot be copied
+C. Measurement never disturbs a state
+D. Gates cannot be undone
+Correct Answer: B.
+Explanation: The no-cloning theorem says that an arbitrary unknown quantum state cannot be perfectly copied by a universal quantum operation.
+
+Q30. What is the sdg gate?
+A. The square root of T
+B. The inverse of T
+C. S applied twice
+D. The inverse of S, adding phase -pi/2
+Correct Answer: D.
+Explanation: Sdg is the inverse (adjoint) of S. Its matrix is diag(1, -i), so it applies a phase of -pi/2 to |1>.
+
+PART 4: ADVANCED QUANTUM CONCEPTS (Q31–Q40)
+
+Q31. What are the eigenvalues of any Pauli gate (X, Y or Z)?
+A. +i and -i
+B. 0 and 1
+C. 1 only
+D. +1 and -1
+Correct Answer: D. +1 and -1
+Explanation: Each Pauli matrix squares to the identity, so its eigenvalues are +1 and -1.
+
+Q32. A CNOT has control = 1 and target = 0. What is the target afterward?
+A. 1
+B. 0
+C. A superposition
+D. Unchanged, because CNOT needs both inputs to be 1
+Correct Answer: A. 1
+Explanation: When the control is 1, CNOT flips the target. Thus the target changes from 0 to 1.
+
+Q33. In phase kickback, the control is |+> and the target is |->. After a CNOT, what is the control?
+A. |->
+B. |1>
+C. |0>
+D. |+>
+Correct Answer: A. |->
+Explanation: |-> is an eigenstate of X with eigenvalue -1. Under CNOT, this phase is transferred to the control, changing |+> into |->.
+
+Q34. Which gate turns |+> into |0>?
+A. X
+B. S
+C. Z
+D. H
+Correct Answer: D. H
+Explanation: H is its own inverse. Since H|0> = |+>, applying H again gives H|+> = |0>.
+
+Q35. What does X do to |1>?
+A. Turns it into -|1>
+B. Leaves it as |1>
+C. Turns it into |0>
+D. Turns it into |+>
+Correct Answer: C. |0>
+Explanation: X swaps the computational basis states: X|0> = |1> and X|1> = |0>.
+
+Q36. What does Y do to |0>?
+A. Turns it into |1>
+B. Turns it into i|1>
+C. Turns it into -i|1>
+D. Leaves it as |0>
+Correct Answer: B. i|1>
+Explanation: Applying the Pauli-Y matrix to |0> gives i|1>. It flips the basis state and introduces a phase factor i.
+
+Q37. What does the id gate do in OpenQASM?
+A. Applies a global phase of pi
+B. Resets the qubit
+C. Measures the qubit
+D. Nothing to the state (identity)
+Correct Answer: D.
+Explanation: id is the identity gate. It leaves the quantum state unchanged.
+
+Q38. In OpenQASM 3, how many parameters does the built-in U gate take?
+A. 2: theta, phi
+B. 1: theta
+C. 4
+D. 3: theta, phi, lambda
+Correct Answer: D. 3 parameters
+Explanation: The U gate is written U(theta, phi, lambda). These three parameters specify an arbitrary single-qubit unitary operation.
+
+Q39. What must the first statement of an OpenQASM 3 program be?
+A. begin;
+B. qubit[1] q;
+C. OPENQASM 3.0;
+D. include "stdgates.inc";
+Correct Answer: C. OPENQASM 3.0;
+Explanation: An OpenQASM 3 program begins with its version declaration, before other program statements (comments may precede it).
+
+Q40. Which file provides x, h, cx and the other standard gates in OpenQASM 3?
+A. qelib1.inc
+B. std.h
+C. stdgates.inc
+D. gates.qasm
+Correct Answer: C. stdgates.inc
+Explanation: OpenQASM 3 uses include "stdgates.inc"; to make standard gates such as x, h, cx and cz available.
+
+PART 5: OPENQASM 3 AND QUANTUM APPLICATIONS (Q41–Q50)
+
+Q41. Which keyword declares a register of 2 qubits in OpenQASM 3?
+A. qubits q = 2;
+B. qreg[2] q;
+C. qubit[2] q;
+D. int[2] q;
+Correct Answer: C. qubit[2] q;
+Explanation: OpenQASM 3 uses the qubit type to declare quantum registers. qubit[2] q; creates q[0] and q[1].
+
+Q42. What does ctrl @ x q[0], q[1]; mean?
+A. X on q[1], then on q[0]
+B. A syntax error
+C. A controlled-X with q[0] as control and q[1] as target
+D. X on both qubits
+Correct Answer: C.
+Explanation: The ctrl @ modifier adds a control qubit. The first listed qubit is the control and the second is the target. This is equivalent to cx q[0], q[1];.
+
+Q43. Which gate is equivalent to inv @ s?
+A. sdg
+B. z
+C. s
+D. t
+Correct Answer: A. sdg
+Explanation: inv @ applies the inverse of a gate. The inverse of S is S-dagger, also called sdg.
+
+Q44. Which gate is equivalent to pow(2) @ t?
+A. s
+B. t
+C. id
+D. z
+Correct Answer: A. s
+Explanation: pow(2) @ applies T twice. Since T² = S, the equivalent gate is S.
+
+Q45. What state does reset q[0]; leave the qubit in?
+A. The state it had before
+B. |1>
+C. |+>
+D. |0>
+Correct Answer: D. |0>
+Explanation: Reset returns the qubit to |0>, regardless of its previous state.
+
+Q46. Which of these 2-qubit states is entangled?
+A. (|00> + |11>)/sqrt(2)
+B. (|00> + |01>)/sqrt(2)
+C. |01>
+D. (|00> + |01> + |10> + |11>)/2
+Correct Answer: A.
+Explanation: (|00> + |11>)/sqrt(2) is a Bell state. It cannot be expressed as a product of two independent single-qubit states, so it is entangled.
+
+Q47. A basis state has amplitude -1/2. What is the probability of measuring it?
+A. -0.25
+B. 0.5
+C. -0.5
+D. 0.25
+Correct Answer: D. 0.25
+Explanation: Probability is the squared magnitude of the amplitude: |-1/2|² = 1/4 = 0.25, or 25%.
+
+Q48. Ry(theta)|0> = cos(theta/2)|0> + sin(theta/2)|1>. What is P(1) for theta = pi/3?
+A. 0.33
+B. 0.25
+C. 0.5
+D. 0.75
+Correct Answer: B. 0.25
+Explanation: P(1) = sin²(theta/2). For theta = pi/3, P(1) = sin²(pi/6) = (1/2)² = 0.25, or 25%.
+
+Q49. Which gate is also called the phase gate, or sqrt(Z)?
+A. T
+B. H
+C. S
+D. Y
+Correct Answer: C. S
+Explanation: S is called the phase gate or square root of Z because S² = Z.
+
+Q50. For which kind of computation is the Toffoli gate universal on its own?
+A. Classical reversible computation
+B. All quantum computation
+C. Measurement-based computation
+D. Only single-qubit rotations
+Correct Answer: A. Classical reversible computation
+Explanation: The Toffoli gate is universal for classical reversible computation. It is not by itself universal for all quantum computation; quantum universality also requires gates such as H.
+
+QUICK ANSWER KEY (Q1–Q50)
+
+Q1-D   Q2-C   Q3-A   Q4-C   Q5-A
+Q6-C   Q7-D   Q8-B   Q9-C   Q10-B
+Q11-B  Q12-C  Q13-B  Q14-D  Q15-D
+Q16-A  Q17-A  Q18-A  Q19-D  Q20-D
+Q21-B  Q22-A  Q23-A  Q24-D  Q25-C
+Q26-D  Q27-D  Q28-A  Q29-B  Q30-D
+Q31-D  Q32-A  Q33-A  Q34-D  Q35-C
+Q36-B  Q37-D  Q38-D  Q39-C  Q40-C
+Q41-C  Q42-C  Q43-A  Q44-A  Q45-D
+Q46-A  Q47-D  Q48-B  Q49-C  Q50-A
+
+Source: Quantum Gates MCQ Pool (OpenQASM 3.0), Section A, Questions 1–50.
