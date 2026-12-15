@@ -32,8 +32,8 @@ h q[0];
 cswap q[0], q[3], q[4];
 cswap q[0], q[2], q[3];
 cswap q[0], q[1], q[2];
-if (c[0]==true){
-rx(pi/2) q[0];
+if (c[2]==true){
+p(pi/2) q[0];
 }
 h q[0];
 measure q[0]->c[0];
