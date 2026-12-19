@@ -1,0 +1,343 @@
+VQE Algorithm (Variational Quantum Eigensolver)
+1\. Introduction
+
+VQE stands for Variational Quantum Eigensolver. It is a hybrid quantum-classical algorithm used to calculate the minimum eigenvalue (ground-state energy) of a quantum system.
+
+It combines:
+
+* Quantum computing for preparing and measuring quantum states.
+
+* Classical computing for optimizing circuit parameters.
+
+The main objective is to find the lowest possible energy of a quantum system.
+
+2\. Why is VQE used?
+
+VQE is used to solve problems involving complex quantum systems.
+
+Major applications:
+
+* Molecular energy calculations.
+
+* Drug discovery research.
+
+* Chemical reaction simulation.
+
+* Material science.
+
+* Battery material research.
+
+* Quantum chemistry.
+
+* Understanding molecular structures.
+
+3\. Basic concepts of VQE
+
+Hamiltonian (H)
+
+A mathematical operator representing the total energy of a quantum system.
+
+Ansatz
+
+A parameterized quantum circuit that prepares a trial quantum state.
+
+Variational Parameters (θ)
+
+Adjustable values used in quantum gates to change the quantum state.
+
+Expectation Value
+
+The average measured value of an observable, such as energy.
+
+Classical Optimizer
+
+A classical algorithm that updates parameters to minimize the calculated energy.
+
+Ground-State Energy
+
+The lowest energy value of a quantum system.
+
+4\. Working principle of VQE
+
+VQE follows these steps:
+
+* Define the Hamiltonian of the quantum system.
+
+* Initialize the quantum circuit.
+
+* Prepare qubits in an initial state.
+
+* Apply parameterized quantum gates.
+
+* Measure the quantum state.
+
+* Calculate the expectation value of energy.
+
+* Send the energy result to a classical optimizer.
+
+* Update the circuit parameters.
+
+* Repeat the process.
+
+* Stop when the energy converges to a minimum value.
+
+### 5\. Mathematical representation
+
+The main VQE equation is:
+
+E(\\theta)=\\langle\\psi(\\theta)|H|\\psi(\\theta)\\rangle
+
+Where:
+
+* = Expected energy.
+
+* = Trial quantum state.
+
+* = Hamiltonian.
+
+* = Variational parameters.
+
+The optimization objective is:
+
+E_{\\min}=\\min_{\\theta} E(\\theta)
+
+6\. Role of quantum gates in VQE
+
+| Gate | Purpose                     |
+| ---- | --------------------------- |
+| X    | Bit flip                    |
+| H    | Creates superposition       |
+| Rx   | Rotation around X-axis      |
+| Ry   | Rotation around Y-axis      |
+| Rz   | Rotation around Z-axis      |
+| CNOT | Entanglement between qubits |
+| CZ   | Controlled phase operation  |
+
+Rotation gates are commonly used to construct parameterized quantum circuits.
+
+7\. Ansatz in VQE
+
+An Ansatz is a trial quantum circuit containing adjustable parameters.
+
+Example:
+
+|\\psi(\\theta)\\rangle=R_y(\\theta)|0\\rangle
+
+After applying the Ry gate:
+
+|\\psi(\\theta)\\rangle=
+\\cos(\\theta/2)|0\\rangle+
+\\sin(\\theta/2)|1\\rangle
+
+Different values of θ produce different quantum states.
+
+The optimizer searches for the parameter that gives the minimum energy.
+
+### 8\. Simple VQE mathematical example
+
+Consider a one-qubit Hamiltonian:
+
+H=Z=
+\\begin{bmatrix}
+1&0\\\\
+0&-1
+\\end{bmatrix}
+
+Initial state:
+
+|0\\rangle
+
+Apply an Ry rotation:
+
+|\\psi(\\theta)\\rangle=
+\\cos(\\theta/2)|0\\rangle+
+\\sin(\\theta/2)|1\\rangle
+
+Expected energy:
+
+E(\\theta)=\\cos(\\theta)
+
+| θ    | Energy |
+| ---- | ------ |
+| 0    | 1      |
+| π/4  | 0.707  |
+| π/2  | 0      |
+| 3π/4 | -0.707 |
+| π    | -1     |
+
+Minimum energy:
+
+\\boxed{E_{\\min}=-1}
+
+Optimized parameter:
+
+\\boxed{\\theta=\\pi}
+
+9\. Measurement in VQE
+
+Quantum measurements estimate the expectation value of the Hamiltonian.
+
+Example:
+
+Suppose 1,000 measurement shots produce:
+
+* 250 results of 0.
+
+* 750 results of 1.
+
+For Hamiltonian :
+
+E=\\frac{250(1)+750(-1)}{1000}E=-0.5
+
+This measurement-based energy estimate is passed to the classical optimizer.
+
+### 10\. Classical optimizers used in VQE
+
+| Optimizer        | Purpose                                       |
+| ---------------- | --------------------------------------------- |
+| COBYLA           | Derivative-free optimization                  |
+| SPSA             | Optimization using simultaneous perturbations |
+| Nelder-Mead      | Simplex-based optimization                    |
+| Gradient Descent | Updates parameters using gradients            |
+| L-BFGS-B         | Gradient-based numerical optimization         |
+
+11\. VQE with multiple qubits
+
+For two qubits, the initial state is:
+
+|00\\rangle
+
+A simple Ansatz can use:
+
+R_y(\\theta_0),R_y(\\theta_1)
+
+followed by a CNOT gate.
+
+The resulting circuit prepares a parameterized two-qubit state.
+
+The Hamiltonian can contain multiple Pauli operators:
+
+H=0.5Z_0+0.3Z_1+0.2X_0X_1
+
+Expected energy:
+
+E(\\theta)=
+0.5\\langle Z_0\\rangle+
+0.3\\langle Z_1\\rangle+
+0.2\\langle X_0X_1\\rangle
+
+Each expectation value is estimated through quantum measurements.
+
+12\. VQE algorithm pseudocode
+
+```text
+START
+
+Define Hamiltonian H.
+
+Initialize parameters θ.
+
+Prepare quantum circuit.
+
+Apply parameterized gates.
+
+Measure quantum state.
+
+Calculate expected energy.
+
+Send energy to classical optimizer.
+
+Update parameters.
+
+Repeat until convergence.
+
+Return minimum energy.
+
+STOP
+```
+
+13\. OpenQASM 3.0 example
+
+```qasm
+OPENQASM 3.0;
+include "stdgates.inc";
+
+qubit[2] q;
+bit[2] c;
+
+input float theta;
+
+ry(theta) q[0];
+cx q[0], q[1];
+
+c = measure q;
+```
+
+This is a basic parameterized circuit, not a complete VQE implementation. A classical optimization loop and Hamiltonian measurement are also required.
+
+14\. Real-world applications
+
+| Application          | How VQE helps                               |
+| -------------------- | ------------------------------------------- |
+| Drug discovery       | Studies molecular properties                |
+| Chemistry            | Estimates molecular energy                  |
+| Material science     | Investigates electronic properties          |
+| Battery research     | Studies materials and chemical interactions |
+| Chemical reactions   | Helps investigate reaction energetics       |
+| Molecular simulation | Estimates ground-state energy               |
+
+15\. Advantages of VQE
+
+* Combines quantum and classical computing.
+
+* Designed for noisy quantum hardware.
+
+* Can study molecular systems.
+
+* Supports different parameterized circuits.
+
+* Can estimate ground-state energies.
+
+16\. Limitations of VQE
+
+* Requires many measurements.
+
+* Quantum noise can affect results.
+
+* Optimization can get stuck in local minima.
+
+* Selecting an appropriate Ansatz is difficult.
+
+* Large systems can require significant quantum resources.
+
+17\. Difference between VQE and QAOA
+
+| VQE                             | QAOA                                       |
+| ------------------------------- | ------------------------------------------ |
+| Variational Quantum Eigensolver | Quantum Approximate Optimization Algorithm |
+| Finds ground-state energy       | Solves combinatorial optimization          |
+| Used in quantum chemistry       | Used in Max-Cut and scheduling             |
+| Uses Hamiltonian                | Uses cost Hamiltonian                      |
+| Optimizes trial quantum states  | Optimizes candidate solutions              |
+
+18\. Important points to remember
+
+* VQE is a hybrid quantum-classical algorithm.
+
+* Hamiltonian represents the system's energy.
+
+* Ansatz prepares the trial quantum state.
+
+* Rotation gates control variational parameters.
+
+* Measurement estimates expectation values.
+
+* Classical optimizer updates parameters.
+
+* The objective is to find minimum energy.
+
+* VQE is widely studied in quantum chemistry and molecular simulation.
+
+Final concept:
+
+\\boxed{\\text{VQE = Prepare + Measure + Optimize}}
